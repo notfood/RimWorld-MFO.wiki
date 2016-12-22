@@ -186,7 +186,7 @@ Replace Mode makes use of Comparers which can be custom by inheriting from Field
 ```
 
 ## Parsers
-Parsers convert strings to values before setting the value in the field. You will want to implement from Override.FieldParser. Their use case is for things that can't be expressed in simple text.
+Parsers convert strings to values before setting the value in the field. You will want to implement from Override.FieldParser. Their use case is for things that can't be expressed in simple text. MFO comes with Default and ITab parser. Default parser uses Rimworld own XmlParser to extract objects from text. It's implyed when omited.
 ```csharp
 	public interface FieldParser {
 		Func<XmlNode, object> makeParser(params Type[] arguments);
