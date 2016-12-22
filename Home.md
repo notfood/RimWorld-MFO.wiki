@@ -148,12 +148,28 @@ It merely inserts at the end of the list. No arguments needed.
 
 ### Clear Mode
 As the name implies, it clears the list. Then inserts the contents. Use with care.
+Useful when dealing with ingredients, you don't want to leave the last ones.
 ```xml
   <!-- Mode="Clear" -->
-  <Override.Def Target="Apparel_CowboyHat">
-    <statBases Mode="Clear">
-      <WorkToMake>700</WorkToMake>
-    </statBases>
+  <Override.Def Target="MakeAdvancedComponent">
+    <ingredients Mode="Clear">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Component</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
   </Override.Def>
 ```
 
