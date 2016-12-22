@@ -73,16 +73,6 @@ Searches ThingDef.race. Multiple return.
     <description>Race Filter test</description>
   </Override.Def>
 ```
-```xml
-  <Override.Def Filter="Race" Race="Humanlike">
-    <inspectorTabs>
-      <li>Hospitality.ITab_Pawn_Guest</li>
-    </inspectorTabs>
-    <inspectorTabsResolved Mode="Append" Parser="ITab">
-      <li>Hospitality.ITab_Pawn_Guest</li>
-    </inspectorTabsResolved>
-  </Override.Def>
-```
 
 ### Trade Filter
 Helpful to add items to multiple traders in one go.
@@ -131,9 +121,93 @@ An even more powerful version of the Match filter, when you want to do complex o
   </Override.Def>
 ```
 
-## Comparers
+## Lists and Modes of operation
+When it comes to lists MFO offers modes of operation. By Default MFO tries to insert your xml at the beginning when it encounters a field of list type. Sometimes it may not be desired. You may want to replace an element or clear the entire list, or perhaps insert in a determined index or simply append at the end. 
+
+### Insert Mode
+This is the default mode of operation. It accepts the Index="n" attribute to select where it should insert in the list. By default Index is "0". If Index is out of bounds, it'll append.
+```xml
+  <!-- Mode="Insert" -->
+  <Override.Def Target="Apparel_CowboyHat">
+    <statBases Mode="Insert" Index="2">
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+  </Override.Def>
+```
+
+### Append Mode
+It merely inserts at the end of the list. No arguments needed.
+```xml
+  <!-- Mode="Append" -->
+  <Override.Def Target="Apparel_CowboyHat">
+    <statBases Mode="Append">
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+  </Override.Def>
+```
+
+### Clear Mode
+As the name implies, it clears the list. Then inserts the contents. Use with care.
+```xml
+  <!-- Mode="Clear" -->
+  <Override.Def Target="Apparel_CowboyHat">
+    <statBases Mode="Clear">
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+  </Override.Def>
+```
+
+### Replace Mode
+Replace Mode makes use of Comparers which can be custom by inheriting from FieldComparer. It evaluates the contents of the field to replace a certain element in the list. MFO comes with the following stock Comparers: StatModifier, VerbProperties, CompProperties. By default it'll try to infer which it can use if you omit the Replace attribute.
+```csharp
+	public abstract class FieldComparer {
+		public bool delay;
+
+		public FieldComparer(bool delay) {
+			this.delay = delay;
+		}
+
+		public abstract bool Compare (object x, object y);
+	}
+```
+```xml
+  <!-- Mode="Replace" with inferred, custom comparer or stock -->
+  <Override.Def Target="Apparel_CowboyHat">
+    <statBases Mode="Replace">
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <statBases Mode="Replace" Replace="Override.StatModifierComparer">
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+    </statBases>
+    <statBases Mode="Replace" Replace="StatModifier">
+      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+    </statBases>
+  </Override.Def>
+```
 
 ## Parsers
+Parsers convert strings to values before setting the value in the field. You will want to implement from Override.FieldParser. Their use case is for things that can't be expressed in simple text.
+```csharp
+	public interface FieldParser {
+		Func<XmlNode, object> makeParser(params Type[] arguments);
+	}
+```
+```xml
+  <!-- Parser="ITab" -->
+  <Override.Def Filter="Race" Race="Humanlike">
+    <inspectorTabs>
+      <li>Hospitality.ITab_Pawn_Guest</li>
+    </inspectorTabs>
+    <inspectorTabsResolved Mode="Append" Parser="ITab">
+      <li>Hospitality.ITab_Pawn_Guest</li>
+    </inspectorTabsResolved>
+  </Override.Def>
+```
 
 ## Debugging
-You will want to enable debugging when you are writing filters. To enable verbose you add the attribute Debug="True" to the Override.Def. It'll output helpful information in Rimworld console.
+You will want to enable debugging when you are testing filters. To enable verbose output you add the attribute Debug="True" to the Override.Def tag. It'll output helpful information in Rimworld console.
+```xml
+<Override.Def Target="Gold" Debug="True">
+  <description>Debug test</description>
+</Override.Def>
+```
