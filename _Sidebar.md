@@ -1,4 +1,3 @@
-# My menu
 * [Top](https://github.com/notfood/RimWorld-MFO/wiki#welcome-to-the-rimworld-mfo)
 * [Filters](https://github.com/notfood/RimWorld-MFO/wiki#filters)
  * [Name](https://github.com/notfood/RimWorld-MFO/wiki#name-filter)
