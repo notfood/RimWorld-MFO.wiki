@@ -170,6 +170,12 @@ Useful when dealing with ingredients, you don't want to leave the last ones.
         <count>1</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Component</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </Override.Def>
 ```
 
