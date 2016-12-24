@@ -54,7 +54,7 @@ By default, if Filter attribute is ommited, it sets to the Name Filter. It overr
 ```
 
 ### Category Filter
-Searches ThingDef.category for matches. Multiple Return.
+Searches **ThingDef.category** for matches. Multiple Return.
 - Category
  - It's the enum from Verse.ThingCategory
  - It can be: None, Pawn, Item, Plant, Building, Filth, Projectile, Mote, Ethereal, Attachment, Skyfaller
@@ -65,7 +65,7 @@ Searches ThingDef.category for matches. Multiple Return.
 ```
 
 ### Race Filter
-Searches ThingDef.race. Multiple return.
+Searches **ThingDef.race**. Multiple return.
 - Race
  - Available races are: Human, Humanlike, Animal, Mechanoid
 ```xml
@@ -75,7 +75,7 @@ Searches ThingDef.race. Multiple return.
 ```
 
 ### Class Filter
-Searches ThingDef.race. Multiple return.
+Searches **ThingDef.thingClass**. Multiple return.
 - Target
  - Any subclass of Rimworld.Thing, even modded.
 ```xml
