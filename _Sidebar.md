@@ -3,6 +3,7 @@
  * [Name](https://github.com/notfood/RimWorld-MFO/wiki#name-filter)
  * [Category](https://github.com/notfood/RimWorld-MFO/wiki#category-filter)
  * [Race](https://github.com/notfood/RimWorld-MFO/wiki#race-filter)
+ * [Class](https://github.com/notfood/RimWorld-MFO/wiki#class-filter)
  * [Trade](https://github.com/notfood/RimWorld-MFO/wiki#trade-filter)
  * [Match](https://github.com/notfood/RimWorld-MFO/wiki#match-filter)
  * [LinQ](https://github.com/notfood/RimWorld-MFO/wiki#linq-filter)
