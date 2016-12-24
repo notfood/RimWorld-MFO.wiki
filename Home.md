@@ -74,6 +74,16 @@ Searches ThingDef.race. Multiple return.
   </Override.Def>
 ```
 
+### Class Filter
+Searches ThingDef.race. Multiple return.
+- Target
+ - Any subclass of Rimworld.Thing, even modded.
+```xml
+  <Override.Def Filter="Class" Target="Medicine">
+    <description>Class Filter test</description>
+  </Override.Def>
+```
+
 ### Trade Filter
 Helpful to add items to multiple traders in one go.
 Searches through TraderKinDefs. Pretty much a regex for their defName. Multiple return.
